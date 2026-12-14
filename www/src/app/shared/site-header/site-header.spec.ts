@@ -44,7 +44,18 @@ describe('SiteHeader', () => {
     expect(el.querySelector('.site-header__lang a')?.textContent).toContain('Nederlands');
   });
 
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   it('opens one header popover at a time', () => {
+    // jsdom implements matchMedia with a 1024px viewport; the menu toggle only works below 768px.
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: false,
+      media: query,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
     const fixture = TestBed.createComponent(SiteHeader);
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;

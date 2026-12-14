@@ -102,7 +102,10 @@
           "defaultConfiguration": "development"
         },
         "test": {
-          "builder": "@ngx-env/builder:unit-test"
+          "builder": "@ngx-env/builder:unit-test",
+          "options": {
+            "reporters": ["default"]
+          }
         }
       }
     }

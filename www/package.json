@@ -46,7 +46,7 @@
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
     "html-minifier-terser": "^7.2.0",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.2.0",
     "prettier": "^3.10.2",
     "typescript": "~6",
     "vitest": "^5.1.2"
