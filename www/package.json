@@ -42,7 +42,7 @@
     "@angular/cli": "^22.3.1",
     "@angular/compiler-cli": "^22.3.3",
     "@ngx-env/builder": "^22.1.0",
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.0",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
     "html-minifier-terser": "^7.2.0",
