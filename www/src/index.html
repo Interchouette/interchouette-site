@@ -4,6 +4,49 @@
     <meta charset="utf-8" />
     <script>
       (() => {
+        const host = location.hostname;
+        if (host !== 'interchouette.net' && host !== 'www.interchouette.net') {
+          return;
+        }
+        const path = location.pathname;
+        if (path === '/gis-signin' || path === '/gis-signin/') {
+          return;
+        }
+        if (/(?:^|[&#])(?:id_token|access_token|ic_gis)=/i.test(location.hash)) {
+          return;
+        }
+        const sensitiveQuery = /(?:^|[?&])(?:id_token|access_token|nonce|code)=/i;
+        if (sensitiveQuery.test(location.search)) {
+          return;
+        }
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function gtag() {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('consent', 'default', {
+          analytics_storage: 'denied',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          wait_for_update: 500,
+        });
+        try {
+          if (localStorage.getItem('ic.consent.v1') === 'accepted') {
+            window.gtag('consent', 'update', { analytics_storage: 'granted' });
+          }
+        } catch {
+          /* private mode */
+        }
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-TGZKWJK2D3';
+        document.head.appendChild(script);
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-TGZKWJK2D3', { send_page_view: false });
+      })();
+    </script>
+    <script>
+      (() => {
         const params = new URLSearchParams(location.search);
         const q = params.get('lang');
         let locale = 'en';

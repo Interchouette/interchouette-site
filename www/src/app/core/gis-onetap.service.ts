@@ -78,6 +78,7 @@ export class GisOneTapService {
     if (returnUrl.origin === SITE_ORIGIN) {
       this.session.signIn(profile);
       history.replaceState({}, '', '/account');
+      window.dispatchEvent(new Event('hashchange'));
       void this.router.navigateByUrl('/account');
       return;
     }
@@ -102,6 +103,7 @@ export class GisOneTapService {
     }
     sessionStorage.removeItem(GIS_NONCE_KEY);
     history.replaceState({}, '', `${location.pathname}${location.search}`);
+    window.dispatchEvent(new Event('hashchange'));
     this.session.signIn(profile);
     void this.router.navigateByUrl('/account');
   }

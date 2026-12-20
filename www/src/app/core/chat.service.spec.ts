@@ -141,6 +141,7 @@ describe('ChatService', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     class FakeSocket {
+      static readonly OPEN = 1;
       readyState = 1;
       onmessage: ((ev: MessageEvent) => void) | null = null;
       onerror: (() => void) | null = null;
@@ -165,7 +166,8 @@ describe('ChatService', () => {
     vi.stubGlobal('WebSocket', FakeSocket);
 
     await service.openPanel();
-    service.sendEmail('ada@example.com');
+    expect(service.sendEmail('ada@example.com')).toBe(true);
+    expect(service.sendEmail('ada@example.com')).toBe(false);
     expect(service.readSavedEmail()).toBe('ada@example.com');
     await service.forgetChat();
     expect(service.readSavedEmail()).toBe('');

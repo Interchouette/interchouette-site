@@ -5,7 +5,7 @@ export const NL_PRIVACY = {
   tabFeatures: 'Functies',
   tabRights: 'Rechten',
   tabContact: 'Contact',
-  updated: 'Laatst bijgewerkt: 18 augustus 2026',
+  updated: 'Laatst bijgewerkt: 20 december 2026',
   intro:
     'Dit privacybeleid beschrijft hoe Interchouette - ITC ("wij", "ons" of "onze"), geëxploiteerd door Gregory Roussac, informatie verzamelt, gebruikt en beschermt wanneer u onze websites, toepassingen en gerelateerde diensten (de "Diensten") gebruikt, inclusief integraties met platforms van derden zoals LinkedIn.',
   collectHeading: '1. Gegevens die wij verzamelen',
@@ -15,7 +15,7 @@ export const NL_PRIVACY = {
   collectAuth:
     'Authenticatiegegevens wanneer u verbindt via OAuth of vergelijkbare providers (toegangstokens, refresh tokens en gerelateerde metadata).',
   collectUsage:
-    "Gebruiksgegevens zoals bezochte pagina's, gebruikte functies, tijdstempels en benaderde technische informatie (browsertype, apparaat, IP-adres), inclusief via analytics als u niet-essentiële cookies accepteert.",
+    "Gebruiksgegevens zoals bezochte pagina's, gebruikte functies, tijdstempels en benaderde technische informatie (browsertype, apparaat, IP-adres), inclusief via Google Analytics. Als u niet-essentiële cookies weigert, gaat de meting door zonder analytics-cookies.",
   collectChat:
     'Bezoekerschatgegevens wanneer u de sitechat gebruikt: berichttekst, optionele e-mail die u achterlaat voor opvolging, en technische sessie-identificatoren die nodig zijn om het gesprek gaande te houden.',
   collectComms: 'Communicatie die u ons stuurt (ondersteuningsverzoeken, e-mails).',
@@ -30,7 +30,7 @@ export const NL_PRIVACY = {
   cookiesNonEssential: 'niet-essentiële',
   cookiesLeadAfter: 'cookies die voor analytics worden gebruikt.',
   cookiesGa:
-    'Google Analytics 4 (meet-id op deze site) kan cookies / identificatoren zetten om geaggregeerd verkeer te begrijpen. Het wordt alleen geladen nadat u niet-essentiële cookies Accepteert in de toestemmingsbanner. Als u Weigert, laden wij die analytics-tag niet voor uw browser.',
+    'Google Analytics 4 (meet-id op deze site) laadt op de productiesite met Consent Mode. Analytics-cookies blijven uit tot u niet-essentiële cookies Accepteert in de toestemmingsbanner. Als u Weigert, blijft analytics-opslag geweigerd en worden die cookies niet geplaatst. De tag laadt nog steeds, en Google kan cookieloze meetverzoeken ontvangen.',
   cookiesChat:
     'Chatopslag in deze browser bewaart een kort hervattoken, de laatste berichten (ongeveer zeven dagen) en eventuele e-mail die u in het chatformulier hebt opgeslagen. Die cache is versleuteld met een sleutel gebonden aan deze site-oorsprong, zodat een vluchtige blik op localStorage de tekst niet toont. Dit is geen end-to-end versleuteling. Deze chat vergeten in het paneel wist de lokale cache.',
   cookiesConsent:
@@ -58,12 +58,12 @@ export const NL_PRIVACY = {
   whySecurity:
     'Beveiliging te bewaken, misbruik te voorkomen en te voldoen aan wettelijke verplichtingen;',
   whyAnalytics:
-    'Geaggregeerd gebruik te begrijpen (analytics) wanneer u niet-essentiële cookies hebt geaccepteerd.',
+    'Geaggregeerd gebruik te begrijpen met Google Analytics, inclusief cookieloze meting wanneer analytics-cookies zijn geweigerd.',
   shareHeading: '7. Hoe wij gegevens gebruiken en delen',
   shareLead:
     'Wij verwerken gegevens alleen voor de doelen hierboven. Wij verkopen uw persoonsgegevens niet. Wij kunnen beperkte gegevens delen met:',
   shareProviders:
-    'Dienstverleners die ons helpen de Diensten te hosten, te beveiligen of te laten werken (onder passende geheimhoudingsverplichtingen), inclusief hosting en (indien geaccepteerd) analytics;',
+    'Dienstverleners die ons helpen de Diensten te hosten, te beveiligen of te laten werken (onder passende geheimhoudingsverplichtingen), inclusief hosting en Google Analytics (cookieloze meting kan nog plaatsvinden als u analytics-cookies weigert; analytics-cookies alleen indien geaccepteerd);',
   shareSlack: 'Slack wanneer live chat een bezoekersbericht doorstuurt naar de workspace van Greg;',
   shareOpenRouter:
     'OpenRouter wanneer chat in afwezigheidsmodus een taalmodel gebruikt (berichttekst wordt verstuurd om een antwoord te genereren);',
@@ -86,7 +86,7 @@ export const NL_PRIVACY = {
   retentionGis:
     'Het klantloginprofiel blijft in deze browser tot u uitlogt of sitegegevens wist; Interchouette bewaart geen serverkopie van dat Google-profiel;',
   retentionAnalytics:
-    'Analyticsgegevens (als u cookies hebt geaccepteerd) volgen de bewaarinstellingen van de analyticsprovider en onze configuratie.',
+    'Analyticsgegevens volgen de bewaarinstellingen van de analyticsprovider en onze configuratie, inclusief cookieloze meting wanneer cookies zijn geweigerd.',
   retentionEnd: 'Wanneer gegevens niet meer nodig zijn, verwijderen of anonimiseren wij ze.',
   rightsHeading: '10. Uw rechten en verzoeken tot verwijdering',
   rightsLead: 'Afhankelijk van uw locatie kunt u het recht hebben om:',

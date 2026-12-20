@@ -36,12 +36,13 @@ export class ConsentBanner {
 
   protected accept(): void {
     this.consent.accept();
-    this.analytics.initAfterConsent();
+    this.analytics.grantAnalytics();
     this.visible.set(false);
   }
 
   protected reject(): void {
     this.consent.reject();
+    this.analytics.denyAnalytics();
     this.visible.set(false);
   }
 

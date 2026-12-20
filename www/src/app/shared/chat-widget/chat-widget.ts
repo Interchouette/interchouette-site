@@ -12,6 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 
+import { AnalyticsService } from '../../core/analytics.service';
 import { ChatRole, ChatService } from '../../core/chat.service';
 import { BOOKING_SCHEDULE_URL, SLACK_JOIN_URL } from '../../core/chat.constants';
 import { ChatLinkPart, isHttpHref as hrefIsHttp, splitHttpLinks } from '../../core/chat.links';
@@ -37,6 +38,7 @@ const BOOKING_INTENT_EVENT = 'interchouette:booking-intent';
 })
 export class ChatWidget implements OnDestroy {
   protected readonly chat = inject(ChatService);
+  private readonly analytics = inject(AnalyticsService);
   protected readonly copy = inject(LocaleService).copy;
   private readonly injector = inject(Injector);
   protected readonly mounted = signal(false);
@@ -300,7 +302,9 @@ export class ChatWidget implements OnDestroy {
     if (!email) {
       return;
     }
-    this.chat.sendEmail(email);
+    if (this.chat.sendEmail(email)) {
+      this.analytics.trackGenerateLead();
+    }
   }
 
   protected toggleEmail(): void {

@@ -5,7 +5,7 @@ export const EN_PRIVACY = {
   tabFeatures: 'Features',
   tabRights: 'Rights',
   tabContact: 'Contact',
-  updated: 'Last updated: 18 August 2026',
+  updated: 'Last updated: 20 December 2026',
   intro:
     'This Privacy Policy describes how Interchouette - ITC ("we", "us", or "our"), operated by Gregory Roussac, collects, uses, and protects information when you use our websites, applications, and related services (the "Services"), including integrations with third-party platforms such as LinkedIn.',
   collectHeading: '1. Data we collect',
@@ -15,7 +15,7 @@ export const EN_PRIVACY = {
   collectAuth:
     'Authentication data when you connect via OAuth or similar providers (access tokens, refresh tokens, and related metadata).',
   collectUsage:
-    'Usage data such as pages visited, features used, timestamps, and approximate technical information (browser type, device, IP address), including via analytics if you accept non-essential cookies.',
+    'Usage data such as pages visited, features used, timestamps, and approximate technical information (browser type, device, IP address), including via Google Analytics. If you decline non-essential cookies, measurement continues without analytics cookies.',
   collectChat:
     'Visitor chat data when you use the site chat: message text, optional email you leave for follow-up, and technical session identifiers needed to keep the conversation going.',
   collectComms: 'Communications you send us (support requests, emails).',
@@ -30,7 +30,7 @@ export const EN_PRIVACY = {
   cookiesNonEssential: 'non-essential',
   cookiesLeadAfter: 'cookies used for analytics.',
   cookiesGa:
-    'Google Analytics 4 (measurement id on this site) may set cookies / identifiers to understand aggregated traffic. It loads only after you Accept non-essential cookies in the consent banner. If you Decline, we do not load that analytics tag for your browser.',
+    'Google Analytics 4 (measurement id on this site) loads on the production site with Consent Mode. Analytics cookies stay off until you Accept non-essential cookies in the consent banner. If you Decline, analytics storage stays denied and those cookies are not set. The tag still loads, and Google may receive cookieless measurement requests.',
   cookiesChat:
     'Chat storage in this browser keeps a short resume token, the last messages (about seven days), and any email you saved in the chat form. That cache is encrypted with a key bound to this site origin so a casual look at localStorage does not show the text. It is not end-to-end encryption. Forget this chat in the panel wipes the local cache.',
   cookiesConsent: 'Consent choice itself is stored locally so we remember Accept or Decline.',
@@ -56,12 +56,12 @@ export const EN_PRIVACY = {
   whySupport: 'Respond to requests and provide support;',
   whySecurity: 'Monitor security, prevent abuse, and comply with legal obligations;',
   whyAnalytics:
-    'Understand aggregated usage (analytics) when you have accepted non-essential cookies.',
+    'Understand aggregated usage with Google Analytics, including cookieless measurement when analytics cookies are declined.',
   shareHeading: '7. How we use and share data',
   shareLead:
     'We process data only for the purposes above. We do not sell your personal data. We may share limited data with:',
   shareProviders:
-    'Service providers that help us host, secure, or operate the Services (under appropriate confidentiality obligations), including hosting and (if accepted) analytics;',
+    'Service providers that help us host, secure, or operate the Services (under appropriate confidentiality obligations), including hosting and Google Analytics (cookieless measurement may still occur if you decline analytics cookies; analytics cookies only if accepted);',
   shareSlack: "Slack when live chat relays a visitor message to Greg's workspace;",
   shareOpenRouter:
     'OpenRouter when away-mode chat uses a language model (message text is sent to generate a reply);',
@@ -83,7 +83,7 @@ export const EN_PRIVACY = {
   retentionGis:
     'The Customer login profile stays in this browser until you sign out or clear site data; Interchouette does not keep a server copy of that Google profile;',
   retentionAnalytics:
-    'Analytics data (if you accepted cookies) follows the retention settings of the analytics provider and our configuration.',
+    'Analytics data follows the retention settings of the analytics provider and our configuration, including cookieless measurement when cookies were declined.',
   retentionEnd: 'When data is no longer needed, we delete or anonymize it.',
   rightsHeading: '10. Your rights and deletion requests',
   rightsLead: 'Depending on your location, you may have the right to:',

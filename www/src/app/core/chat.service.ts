@@ -321,18 +321,19 @@ export class ChatService {
     this.socket.send(JSON.stringify({ type: 'message', text: trimmed }));
   }
 
-  sendEmail(email: string): void {
+  /** True only when the address is written to an open socket. */
+  sendEmail(email: string): boolean {
     const trimmed = email.trim();
     if (!trimmed) {
-      return;
+      return false;
     }
     // Keep a local copy in the origin-bound store (not cookies). Notify only when the socket is up.
     void this.persistEmail(trimmed);
     if (!this.socket || this.socket.readyState !== WebSocket.OPEN) {
-      return;
+      return false;
     }
     if (this.lastPostedEmail.toLowerCase() === trimmed.toLowerCase()) {
-      return;
+      return false;
     }
     this.lastPostedEmail = trimmed;
     const announced = this.readAnnouncedEmail();
@@ -341,6 +342,7 @@ export class ChatService {
       this.persistAnnouncedEmail(trimmed);
     }
     this.socket.send(JSON.stringify({ type: 'email', email: trimmed, announce: shouldAnnounce }));
+    return true;
   }
 
   /** Last email the visitor saved in chat (memory cache of the origin-bound store). */
